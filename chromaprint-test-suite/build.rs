@@ -10,7 +10,11 @@ fn main() {
         .define("CMAKE_POSITION_INDEPENDENT_CODE", "ON")
         // Never pick up a system FFmpeg: we only link libchromaprint statically
         // and do not emit link directives for libavutil/libswresample.
-        .define("AUDIO_PROCESSOR_LIB", "internal");
+        .define("AUDIO_PROCESSOR_LIB", "internal")
+        // CMake's GNUInstallDirs picks `lib` or `lib64` per distro (Fedora,
+        // RHEL and openSUSE use `lib64`). Pin it so the output path is the same
+        // everywhere.
+        .define("CMAKE_INSTALL_LIBDIR", "lib");
     if target_os != "macos" {
         // macOS auto-selects vDSP (Accelerate). Elsewhere, pin the vendored
         // KissFFT so the build is hermetic regardless of installed FFmpeg/FFTW.
@@ -24,6 +28,9 @@ fn main() {
     println!("cargo:rerun-if-changed=../chromaprint/src");
     println!("cargo:rerun-if-changed=../chromaprint/CMakeLists.txt");
     println!("cargo:rustc-link-search=native={}/lib", dst.display());
+    // Fallback in case the pinned libdir is ever ignored. rustc doesn't mind
+    // search paths that don't exist.
+    println!("cargo:rustc-link-search=native={}/lib64", dst.display());
     println!("cargo:rustc-link-lib=static=chromaprint");
 
     if target_os == "macos" {
