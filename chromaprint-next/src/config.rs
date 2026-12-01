@@ -39,6 +39,12 @@ impl Config {
         self.frame_size - self.frame_overlap
     }
 
+    /// Duration of one fingerprint item, in seconds.
+    #[inline]
+    pub fn item_duration_in_seconds(&self) -> f32 {
+        self.frame_increment() as f32 / self.sample_rate as f32
+    }
+
     pub fn max_filter_width(&self) -> usize {
         self.classifiers
             .iter()

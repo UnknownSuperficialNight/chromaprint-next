@@ -21,6 +21,9 @@ pub enum Error {
 
     #[error("resampling error: {0}")]
     Resample(String),
+
+    #[error("fingerprint #{index} is too long to match")]
+    FingerprintTooLong { index: u8 },
 }
 
 pub type Result<T> = std::result::Result<T, Error>;

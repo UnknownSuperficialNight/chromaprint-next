@@ -61,11 +61,11 @@ Both presets produce empty fingerprints. In chromaprint-next, all five presets a
 | Base64 decoding | `decode_fingerprint()` | Not available |
 | SimHash | `hash() -> u32` | Not available |
 | Binary compression | `compress()` (internal) | `FingerprintCompressor::compress() -> Vec<u8>` |
-| Fingerprint matching | Not available | `match_fingerprints()` |
+| Fingerprint matching | `match_fingerprints()` | `match_fingerprints()` |
 | Batch processing | `fingerprint_batch()` (rayon) | Not available |
 | Async support | Optional (tokio) | Not available |
 
-rusty-chromaprint includes a fingerprint matching API (`match_fingerprints`) that chromaprint-next does not currently provide. chromaprint-next provides encoding, decoding, and hashing functions that rusty-chromaprint lacks.
+Both crates provide `match_fingerprints`; chromaprint-next's implementation is a port of rusty-chromaprint's and is checked against it in `tests/matcher_comparison.rs`. chromaprint-next also provides encoding, decoding, and hashing functions that rusty-chromaprint lacks.
 
 ## Performance
 

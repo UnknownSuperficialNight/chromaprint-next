@@ -53,6 +53,27 @@ use chromaprint::decode_fingerprint;
 let (raw, algorithm) = decode_fingerprint("AQAAEwkjrUmS...").unwrap();
 ```
 
+### Match two fingerprints
+
+Find which parts of two recordings are the same:
+
+```rust
+use chromaprint::{config, decode_fingerprint, match_fingerprints};
+
+let (fp1, algorithm) = decode_fingerprint("AQAAEwkjrUmS...").unwrap();
+let (fp2, _) = decode_fingerprint("AQAAEwkjrUmT...").unwrap();
+let cfg = config::get_config(algorithm);
+
+for s in match_fingerprints(&fp1, &fp2).unwrap() {
+    println!(
+        "{:.1}s-{:.1}s in A matches {:.1}s-{:.1}s in B (score {:.2}, lower is closer)",
+        s.start1(cfg), s.end1(cfg), s.start2(cfg), s.end2(cfg), s.score,
+    );
+}
+```
+
+Both fingerprints must come from the same `Algorithm`.
+
 ## Features
 
 - `parallel` — Enables batch fingerprinting via [rayon](https://github.com/rayon-rs/rayon)

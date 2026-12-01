@@ -32,6 +32,7 @@ pub mod config;
 pub mod error;
 pub mod fft;
 pub mod fingerprint;
+pub mod matcher;
 pub mod pipeline;
 #[cfg(feature = "profiling")]
 pub mod profile;
@@ -39,6 +40,7 @@ pub mod simd;
 pub mod types;
 
 pub use error::{Error, Result};
+pub use matcher::{match_fingerprints, Segment};
 pub use types::{Algorithm, Fingerprint};
 
 use pipeline::Pipeline;
